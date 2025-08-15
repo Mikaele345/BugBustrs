@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cadastro do Empregado</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <script src="/js/menu.js"></script>
+</head>
+<body>
+    <div th:insert="fragments/barraNavegacao :: navbar"></div>
+    
+    <br>
+    
+	<div class="main">
+    <div class="form-header">
+        <h1>Cadastro do Empregado</h1>
+    </div>
+    <br>
+    
+    <form th:action="@{/empregado/save}" th:object="${empregado}" method="post">
+        <br>
+
+        <div th:insert="fragments/formEmpregado :: formEmpregado"></div>
+
+        <div class="button-container">
+            <button type="submit">Salvar</button>
+            <button type="button" onclick="window.location.href='/empregado/form'">Cancelar</button>
+        </div>
+    </form>
+
+</body>
+</html>
